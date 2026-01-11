@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toserba-perlengkapan sehari hari</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    
+</head>
+<body>
+
+   <!-- Navbar -->
+   <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#"><i class="fa-solid fa-store me-2"></i>Toserbada</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" href="#">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="#produk">Produk</a></li>
+                   
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section text-center py-5">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Lengkapi Kebutuhanmu Sekarang</h1>
+            <p class="lead mb-4">Pusat toko serba ada terlengkap dan bergaransi resmi di Indonesia.</p>
+            <a href="#produk" class="btn btn-light btn-lg fw-bold">Belanja Sekarang</a>
+        </div>
+    </header>
+
+    <!-- Feature Section -->
+    <section class="container my-5">
+        <div class="row text-center">
+            <div class="col-md-4 mb-3">
+                <div class="p-4 rounded shadow-sm feature-box">
+                    <i class="fas fa-shipping-fast fa-3x mb-3" style="color:#654ea3"></i>
+                    <h5>Pengiriman Cepat</h5>
+                    <p class="text-muted">Melayani pengiriman ke seluruh Indonesia.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="p-4 rounded shadow-sm feature-box">
+                    <i class="fas fa-shield-alt fa-3x mb-3" style="color:#654ea3"></i>
+                    <h5>Garansi Resmi</h5>
+                    <p class="text-muted">Semua produk 100% original dan bergaransi resmi.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="p-4 rounded shadow-sm feature-box">
+                    <i class="fas fa-headset fa-3x mb-3" style="color:#654ea3"></i>
+                    <h5>Support 24/7</h5>
+                    <p class="text-muted">Tim support siap membantu kapan saja.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Produk Section -->
+    <section id="produk" class="container mb-5">
+        <h2 class="text-center mb-4 fw-bold">Produk Unggulan</h2>
+        <div class="row">
+            {% for product in products %}
+            <div class="col-md-4 col-lg-3 mb-4">
+                <div class="card h-100 product-card">
+                    {% if loop.index == 1 %}
+                    <div class="badge badge-hot position-absolute" style="top:10px; right:10px;">Hot</div>
+                    {% endif %}
+                    <img src="{{ product.image }}" class="card-img-top" alt="{{ product.name }}">
+
+                    <div class="card-body d-flex flex-column">
+                        <small class="text-muted mb-1">{{ product.category }}</small>
+                        <h5 class="card-title">{{ product.title }}</h5>
+                        <h4 class="fw-bold mt-auto mb-3" style="color: #654ea3">
+                            Rp {{ "{:,.0f}".format(product.price * 15000) }}
+                        </h4>
+
+                        <div class="d-grid gap-2">
+                            <a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn-outline-primary">Detail</a>
+                            <button class="btn btn-primary rounded-pill"><i class="fas fa-cart-plus me-1"></i> Beli</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-5 pb-4">
+        <div class="container text-md-left">
+            <div class="row text-center text-md-start">
+                <div class="col-md-3 mx-auto mt-3">
+                    <h5 class="text-uppercase mb-4 fw-bold"><i class="fa-solid fa-store me-2"></i>Toserbada</h5>
+                    <p>Solusi terbaik untuk kebutuhan sehari-hari Anda. Murah, Cepat, dan Terpercaya.</p>
+                </div>
+                <div class="col-md-3 mx-auto mt-3">
+                    <h5 class="text-uppercase mb-4 fw-bold">Informasi</h5>
+                    <p><a href="{{ url_for('cara_belanja') }}">Cara Belanja</a></p>
+                    <p><a href="{{ url_for('konfirmasi_pembayaran') }}">Konfirmasi Pembayaran</a></p>
+                </div>
+                <div class="col-md-4 mx-auto mt-3">
+                    <h5 class="text-uppercase mb-4 fw-bold">Kontak</h5>
+                    <p><i class="fas fa-home me-2"></i> Universitas Pelita Bangsa</p>
+                    <p><i class="fa-solid fa-mobile me-2"></i> WA 089617230417</p>
+                </div>
+            </div>
+            <hr class="mb-4" style="border-color: rgba(255,255,255,0.3);">
+            <div class="row align-items-center">
+                <div class="col-md-7">
+                    <p>© 2025 <b>Kelompok 2</b>. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
